@@ -1,0 +1,1002 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  list-style: none;
+  font-family: "Rubik", sans-serif;
+}
+:root {
+  /* Light Mode Colors */
+  --font-color-main: #332464;
+  --white-color: #fff;
+  --bg-gradient-start: #b7d9f3;
+  --bg-gradient-end: #d1e7f9;
+  --screen-bg: #E0EEFA;
+  --card-bg: #fff;
+  --text-primary: #332464;
+  --text-secondary: rgba(51, 36, 100, 0.7);
+  --text-muted: rgba(51, 36, 100, 0.6);
+  --border-color: rgba(51, 36, 100, 0.1);
+  --shadow-color: rgba(51, 36, 100, 0.15);
+  --nav-bg: #332464;
+  --search-bg: rgba(255, 255, 255, 0.3);
+  --modal-overlay: rgba(0, 0, 0, 0.5);
+  --error-color: #ff6b6b;
+  
+  /* Transitions */
+  --transition-speed: 0.3s ease;
+}
+
+/* Dark Mode Colors - Refined & Polished */
+body.dark-mode {
+  --font-color-main: #f5f5f7;
+  --white-color: #0a0e1a;
+  --bg-gradient-start: #0a0e1a;
+  --bg-gradient-end: #1a1f3a;
+  --screen-bg: #14192e;
+  --card-bg: #1e2749;
+  --text-primary: #f5f5f7;
+  --text-secondary: rgba(200, 210, 230, 0.75);
+  --text-muted: rgba(180, 190, 210, 0.6);
+  --border-color: rgba(200, 210, 230, 0.15);
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --shadow-glow: rgba(100, 120, 180, 0.15);
+  --nav-bg: #0f1425;
+  --search-bg: rgba(30, 39, 73, 0.6);
+  --modal-overlay: rgba(0, 0, 0, 0.75);
+  --error-color: #ff8787;
+  --temp-glow-hot: rgba(255, 180, 100, 0.2);
+  --temp-glow-cold: rgba(150, 200, 255, 0.2);
+  --temp-glow-normal: rgba(200, 220, 255, 0.15);
+}
+
+body {
+  background: linear-gradient(180deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  min-height: 100vh;
+  transition: background var(--transition-speed);
+}
+
+/* Enhanced Dark Mode Body */
+body.dark-mode {
+  background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+}
+
+#screen {
+  background-color: var(--screen-bg);
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 15px 0;
+  position: relative;
+  padding-bottom: 0; /* Nav will be at bottom */
+  transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+/* Enhanced Dark Mode Screen - Layered Depth */
+body.dark-mode #screen {
+  background-color: var(--screen-bg);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   PAGE HEADER
+   ============================================ */
+.page-header {
+  text-align: center;
+  padding: 20px 15px 15px;
+}
+
+.page-header h2 {
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: color var(--transition-speed);
+}
+
+.header-icon {
+  font-size: 28px;
+}
+
+/* ============================================
+   INFO BUTTON & MODAL
+   ============================================ */
+.info-button {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--font-color-main);
+  color: var(--white-color);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(51, 36, 100, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  /* Ensure button is outside and independent of any container */
+  margin: 0;
+  padding: 0;
+}
+
+.info-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+/* Enhanced Dark Mode Info Button */
+body.dark-mode .info-button {
+  background: linear-gradient(135deg, rgba(60, 70, 120, 0.9), rgba(70, 80, 130, 0.9));
+  color: var(--text-primary);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(150, 170, 220, 0.25);
+  border: 1px solid rgba(200, 210, 230, 0.2);
+}
+
+body.dark-mode .info-button:hover {
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.5), 0 0 30px rgba(150, 170, 220, 0.4);
+}
+
+.info-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--modal-overlay);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+  transition: background-color var(--transition-speed);
+}
+
+.info-modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  border-radius: 20px;
+  padding: 0;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 10px 40px var(--shadow-color);
+  animation: slideUp 0.3s ease;
+  transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+/* Enhanced Dark Mode Modal */
+body.dark-mode .modal-content {
+  background: linear-gradient(135deg, rgba(30, 40, 75, 0.95), rgba(40, 50, 90, 0.95));
+  border: 1px solid rgba(200, 210, 230, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(100, 120, 180, 0.2);
+  backdrop-filter: blur(20px);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  border-bottom: 1px solid var(--border-color);
+  transition: border-color var(--transition-speed);
+}
+
+.modal-header h3 {
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  transition: color var(--transition-speed);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all var(--transition-speed);
+}
+
+.modal-close:hover {
+  background-color: var(--border-color);
+}
+
+.modal-body {
+  padding: 25px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+  transition: border-color var(--transition-speed);
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  transition: color var(--transition-speed);
+}
+
+.info-item span {
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: color var(--transition-speed);
+}
+
+/* ============================================
+   LAST UPDATED
+   ============================================ */
+.last-updated {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  font-weight: 400;
+  transition: color var(--transition-speed);
+}
+
+/* ============================================
+   FADE-IN ANIMATION
+   ============================================ */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+nav {
+  width: calc(100% + 30px); /* Break out of container padding */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70px;
+  background-color: var(--nav-bg);
+  margin-top: auto; /* Push nav to bottom */
+  margin-left: -15px; /* Offset container padding */
+  margin-right: -15px;
+  margin-bottom: 0;
+  transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+/* Enhanced Dark Mode Navigation */
+body.dark-mode nav {
+  background: linear-gradient(180deg, rgba(15, 20, 37, 0.95), rgba(20, 25, 45, 0.95));
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+nav ul {
+  display: flex;
+  gap: 2pc;
+}
+nav ul li a {
+  color: var(--white-color);
+  font-size: 18px;
+}
+.active {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border-radius: 100px;
+  padding: 8px 15px;
+  transition: background-color var(--transition-speed), color var(--transition-speed), box-shadow var(--transition-speed), transform var(--transition-speed);
+}
+
+/* Enhanced Dark Mode Active Nav Icon - Glow Effect */
+body.dark-mode .active {
+  background: linear-gradient(135deg, rgba(60, 70, 120, 0.9), rgba(70, 80, 130, 0.9));
+  color: var(--text-primary);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 20px rgba(150, 170, 220, 0.3), inset 0 0 10px rgba(200, 210, 230, 0.1);
+  transform: scale(1.05);
+}
+
+body.dark-mode nav ul li a:not(.active) {
+  opacity: 0.7;
+  transition: opacity var(--transition-speed);
+}
+
+body.dark-mode nav ul li a:not(.active):hover {
+  opacity: 1;
+}
+/*  */
+.city-name {
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 30px;
+  gap: 5px;
+  transition: color var(--transition-speed);
+}
+.city-name i {
+  font-size: 20px;
+}
+.weather-icon-css {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 350px;
+  margin-top: 10px;
+}
+
+.weather-icon-css img {
+  width: 80%;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.weather-description {
+  height: 150px;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+  transition: color var(--transition-speed);
+}
+.show-metric {
+  padding-left: 30px;
+  font-size: 90px;
+  font-weight: 550;
+  transition: text-shadow var(--transition-speed), color var(--transition-speed);
+}
+
+/* Enhanced Dark Mode Temperature - Subtle Glow */
+body.dark-mode .show-metric {
+  color: var(--text-primary);
+  text-shadow: 0 0 20px var(--temp-glow-normal), 0 0 40px rgba(200, 220, 255, 0.1);
+}
+.weather-details {
+  font-size: 14px;
+  margin: 50px 20px 30px 10px;
+  width: 100px;
+  display: flex;
+  flex-direction: column;
+}
+.weather-details .h-f {
+  display: flex;
+  gap: 5px;
+}
+.forcasts-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 10px;
+  color: var(--text-primary);
+  transition: color var(--transition-speed);
+}
+.today-forecast {
+  width: 110px;
+  height: 190px;
+  border-radius: 20px;
+  display: flex;
+  gap: 5px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--card-bg);
+  transition: background-color var(--transition-speed), box-shadow var(--transition-speed), transform var(--transition-speed);
+}
+
+/* Enhanced Dark Mode Today Forecast - Active Highlight */
+body.dark-mode .today-forecast {
+  background: linear-gradient(135deg, rgba(40, 50, 85, 0.9), rgba(50, 60, 100, 0.9));
+  border: 1px solid rgba(200, 210, 230, 0.15);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px var(--temp-glow-normal);
+}
+
+body.dark-mode .today-forecast:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), 0 0 30px var(--temp-glow-normal);
+}
+.weather-icon-today img {
+  width: 40px;
+}
+.temp-today {
+  font-weight: 500;
+}
+.weather-main-today {
+  padding: 3px 0 0 0;
+  font-size: 13px;
+  text-align: center;
+}
+.future-forecast {
+  width: 70%;
+  height: 190px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-left: 10px;
+  border-radius: 20px;
+  background-color: var(--card-bg);
+  transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+/* Enhanced Dark Mode Future Forecast */
+body.dark-mode .future-forecast {
+  background: linear-gradient(135deg, rgba(30, 40, 75, 0.8), rgba(40, 50, 90, 0.8));
+  border: 1px solid rgba(200, 210, 230, 0.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+#future-forecast-box {
+  display: grid;
+  grid-auto-flow: column;
+  overflow-y: auto;
+  gap: 10px;
+  width: 95%;
+  padding: 10px 12px;
+  overscroll-behavior-x: contain;
+}
+.weather-forecast-box {
+  width: 70px;
+  height: 110px;
+  border-radius: 15px;
+  display: flex;
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  align-items: center;
+  border: 1px solid var(--text-primary);
+  transition: all var(--transition-speed);
+}
+
+/* Enhanced Dark Mode Forecast Boxes */
+body.dark-mode .weather-forecast-box {
+  background: rgba(35, 45, 80, 0.6);
+  border: 1px solid rgba(200, 210, 230, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+body.dark-mode .weather-forecast-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(150, 170, 220, 0.2);
+  border-color: rgba(200, 210, 230, 0.3);
+}
+.weather-forecast-box:hover {
+  transform: translateY(-5px);
+}
+.day-weather {
+  font-size: 15px;
+}
+.weather-icon-forecast img {
+  width: 30px;
+}
+.temp-weather {
+  font-size: 12px;
+}
+.weather-main-forecast {
+  font-size: 12px;
+}
+
+/* ============================================
+   SEARCH CONTAINER & SEARCH BAR
+   ============================================ */
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 20px 15px 15px;
+  margin-bottom: 10px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  background: var(--search-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 12px 20px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 15px var(--shadow-color);
+  transition: all var(--transition-speed);
+}
+
+.search:focus-within {
+  background: var(--card-bg);
+  box-shadow: 0 6px 20px var(--shadow-color);
+  transform: translateY(-2px);
+}
+
+/* Enhanced Dark Mode Search Bar */
+body.dark-mode .search {
+  background: rgba(40, 50, 85, 0.7);
+  border: 1px solid rgba(200, 210, 230, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(200, 210, 230, 0.05);
+}
+
+body.dark-mode .search:focus-within {
+  background: rgba(45, 55, 95, 0.85);
+  border-color: rgba(200, 210, 230, 0.2);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4), 0 0 20px var(--shadow-glow);
+}
+
+.search-icon {
+  margin-right: 12px;
+  color: var(--text-primary);
+  font-size: 18px;
+  opacity: 0.7;
+  transition: color var(--transition-speed);
+}
+
+.searchinput {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  flex: 1;
+  font-size: 16px;
+  font-family: "Rubik", sans-serif;
+  transition: color var(--transition-speed);
+}
+
+.searchinput::placeholder {
+  color: var(--text-primary);
+  opacity: 0.5;
+}
+
+/* ============================================
+   PLACEHOLDER MESSAGE
+   ============================================ */
+#placeholder-message {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 400px;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  text-align: center;
+  transition: color var(--transition-speed);
+}
+
+.placeholder-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  display: block;
+  opacity: 0.7;
+  animation: float 3s ease-in-out infinite;
+}
+
+.placeholder-text {
+  font-size: 18px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+/* ============================================
+   LOADING INDICATOR
+   ============================================ */
+#loading-indicator {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 400px;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  text-align: center;
+  transition: color var(--transition-speed);
+}
+
+.loading-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  display: block;
+  color: var(--text-primary);
+  opacity: 0.7;
+  transition: color var(--transition-speed);
+}
+
+.loading-text {
+  font-size: 18px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+/* ============================================
+   ERROR MESSAGE
+   ============================================ */
+#error-message {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 400px;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--error-color);
+  transition: color var(--transition-speed);
+}
+
+.error-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  display: block;
+  opacity: 0.9;
+}
+
+#error-text {
+  font-size: 18px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+/* ============================================
+   WEATHER CONTENT
+   ============================================ */
+#weather-content {
+  display: none;
+  flex-direction: column;
+  animation: fadeIn 0.5s ease-in;
+}
+
+#weather-content.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+#weather-content[style*="display: block"],
+#weather-content[style*="display: flex"] {
+  display: flex !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   RESPONSIVE IMPROVEMENTS
+   ============================================ */
+@media screen and (min-width: 430px) {
+  #screen {
+    max-width: 50%;
+    min-width: 450px;
+    min-height: calc(100vh - 100px);
+    height: auto;
+    margin: 50px auto;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.494);
+    padding: 25px 20px 0;
+    overflow: hidden; /* Ensure nav corners are clipped */
+  }
+  
+  nav {
+    border-radius: 0 0 20px 20px;
+    width: calc(100% + 40px); /* Break out of container padding */
+    margin-left: -20px; /* Offset container padding */
+    margin-right: -20px;
+  }
+  
+  .search-container {
+    padding: 25px 20px 20px;
+  }
+  
+  .search {
+    max-width: 450px;
+    padding: 14px 24px;
+  }
+  
+  .city-name {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+  
+  .weather-icon-css {
+    width: 100%;
+    height: 350px;
+    margin-top: 40px;
+  }
+  
+  .weather-icon-css img {
+    width: 25rem;
+  }
+  
+  .weather-description {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+  }
+  
+  .today-forecast {
+    width: 140px;
+  }
+  
+  .forcasts-box {
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+  }
+  
+  .future-forecast {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 60%;
+    min-width: 70%;
+  }
+  
+  .weather-forecast-box {
+    width: 100px;
+    min-width: 80px;
+    height: 120px;
+    border-radius: 20px;
+    gap: 2px;
+    border: 1px solid var(--font-color-main);
+  }
+  
+  #placeholder-message,
+  #loading-indicator,
+  #error-message {
+    min-height: 450px;
+  }
+  
+  .placeholder-icon,
+  .loading-icon,
+  .error-icon {
+    font-size: 72px;
+  }
+
+  .page-header h2 {
+    font-size: 28px;
+  }
+
+  .header-icon {
+    font-size: 32px;
+  }
+
+  .info-button {
+    bottom: 30px;
+    right: 30px;
+  }
+}
+
+/* ============================================
+   THEME TOGGLE BUTTON - Animated Sky Toggle
+   ============================================ */
+.sky {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.switch {
+  width: 6.5rem;
+  height: 3.25rem;
+  background: cornflowerblue;
+  border-radius: 1.625rem;
+  padding: 0.325rem;
+  cursor: pointer;
+  display: flex;
+  box-shadow: inset 0 0 0.1625rem rgba(0,0,0,.5), 0 0.073125rem 0.325rem -0.08125rem rgba(0,0,0,.2);
+  overflow: hidden;
+  position: relative;
+  transition: all .5s ease-in-out;
+  pointer-events: all;
+}
+
+.switch::before, .switch::after {
+  opacity: 1;
+  width: 2.275rem;
+  background: white;
+  border-radius: 3.25rem;
+  height: 2.275rem;
+  position: absolute;
+  z-index: 0;
+  content: '';
+  left: 0%;
+  bottom: -50%;
+  transition: bottom .5s ease-in-out, left .25s ease-in-out;
+  transform: translateX(1.3rem);
+  z-index: 2;
+}
+
+.switch::after {
+  left: 33%;
+  bottom: -100%;
+  width: 3.9rem;
+  height: 3.9rem;
+  border-radius: 2.6rem;
+  transform: translate(0.65rem, -0.975rem);
+}
+
+.track, .moon {
+  width: 2.6rem;
+  height: 2.6rem;
+  background: radial-gradient(circle at center, #ffb938 0%, yellow 100%);
+  border-radius: 1.3rem;
+  box-shadow: 0 0 0.65rem yellow, 0 0 0 0.65rem rgba(255,255,255, .1), 0 0 0 1.3rem rgba(255,255,255, .1), 0 0 0 1.95rem rgba(255,255,255, .1), inset .08125rem .08125rem .1625rem rgba(0,0,0,.1), inset -.08125rem -.08125rem .1625rem rgba(255,255,255,.5);
+  display: flex;
+  position: relative;
+  z-index: 1;
+}
+
+.track::before, .track::after {
+  content: '';
+  transition: all .5s ease-in-out;
+}
+
+.switch .track {
+  overflow: hidden;
+}
+
+.switch.night {
+  background: #5b7488;
+  box-shadow: inset 0 0 0.5rem rgba(255,255,255,.1), 0 0.225rem 1rem -0.5rem rgba(0,0,0,.4);
+}
+
+.switch.night .track {
+  transform: translateX(calc(100% + 0.65rem));
+}
+
+.moon {
+  transform: translate(2.6rem);
+  opacity: 0;
+}
+
+.switch.night .track {
+  box-shadow: none;
+  box-shadow: 0 0 0.65rem white, 0 0 0 0.65rem rgba(255,255,255, .1), 0 0 0 1.3rem rgba(255,255,255, .1), 0 0 0 1.95rem rgba(255,255,255, .1), inset .08125rem .08125rem .08125rem rgba(0,0,0,.01), inset -.08125rem -.08125rem .08125rem rgba(255,255,255,.5);
+}
+
+.switch.night .moon {
+  transform: translateX(calc(100% - 2.6rem));
+  background: radial-gradient(circle at top left, #b2b2b2 50%, white 80%);
+}
+
+.track {
+  transition: all .25s ease-in-out;
+}
+
+.switch.night::after, .switch.night::before {
+  bottom: -200%;
+}
+
+.moon-slide {
+  animation: moon-slide .5s ease-out forwards;
+  animation-delay: .5s;
+}
+
+@keyframes moon-slide {
+  from {
+    transform: translate(2.6rem);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(0rem);
+    opacity: 1;
+  }
+}
+
+.stars {
+  opacity: 0;
+  font-size: .24375rem;
+  color: #fff;
+  width: 1.3rem;
+  height: 1.3rem;
+  position: absolute;
+  left: 1.625rem;
+  top: 0.65rem;
+  filter: drop-shadow(0 0 0.08775rem white);
+  transform: rotate(-85deg) translate(0.8125rem, 0);
+}
+
+.stars * {
+  transition: all .5s ease-in-out;
+}
+
+.stars svg {
+  animation: stars 1s ease infinite alternate;
+  transform: scale(.2275);
+}
+
+.stars svg:nth-child(1) {
+  transform: scale(.2275);
+}
+
+.stars svg:nth-child(2) {
+  transform: translate(0rem, 0.65rem) scale(0.39) rotate(185deg);
+  animation-delay: 1s;
+}
+
+.stars svg:nth-child(3) {
+  transform: translate(-0.975rem, 0.4875rem) scale(0.2925) rotate(-5deg);
+  animation-delay: .75s;
+}
+
+.stars svg:nth-child(4) {
+  transform: translate(-.08125rem, 0.7475rem) scale(.2275) rotate(275deg);
+  animation-delay: .25s;
+}
+
+@keyframes stars {
+  from {
+    opacity: .3;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.switch.show-stars .stars {
+  opacity: .7;
+}
+
+.stars svg {
+  width: 0.325rem;
+  height: auto;
+}
+
+.stars svg path {
+  fill: #fff;
+}
+
+.switch.night .stars:nth-child(2) {
+  transform: translate(0rem, 0.325rem) scale(.2275) rotate(-765deg);
+}
+
+@media screen and (min-width: 430px) {
+  .sky {
+    top: 30px;
+    right: 30px;
+  }
+}

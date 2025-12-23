@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- links -->
+  <link rel="icon" type="png" href="img/icon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/search.css" />
+  <!-- Title -->
+  <title>Detailed Weather Search</title>
+</head>
+
+<body>
+  <!-- Theme Toggle Button -->
+  <div class="sky">
+    <div class="switch" id="theme-toggle" title="Toggle Dark Mode">
+      <div class="track day">
+        <div class="moon"></div>
+      </div>
+      <div class="stars">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M324.42 103.15L384 128l24.84 59.58a8 8 0 0 0 14.32 0L448 128l59.58-24.85a8 8 0 0 0 0-14.31L448 64 423.16 4.42a8 8 0 0 0-14.32 0L384 64l-59.58 24.84a8 8 0 0 0 0 14.31zm183.16 305.69L448 384l-24.84-59.58a8 8 0 0 0-14.32 0L384 384l-59.58 24.84a8 8 0 0 0 0 14.32L384 448l24.84 59.58a8 8 0 0 0 14.32 0L448 448l59.58-24.84a8 8 0 0 0 0-14.32zM384 255.64a16.06 16.06 0 0 0-8.84-14.33l-112.57-56.39-56.28-112.77c-5.44-10.87-23.19-10.87-28.62 0l-56.28 112.77L8.84 241.31a16 16 0 0 0 0 28.67l112.57 56.39 56.28 112.77a16 16 0 0 0 28.62 0l56.28-112.77L375.16 270a16.07 16.07 0 0 0 8.84-14.36z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M324.42 103.15L384 128l24.84 59.58a8 8 0 0 0 14.32 0L448 128l59.58-24.85a8 8 0 0 0 0-14.31L448 64 423.16 4.42a8 8 0 0 0-14.32 0L384 64l-59.58 24.84a8 8 0 0 0 0 14.31zm183.16 305.69L448 384l-24.84-59.58a8 8 0 0 0-14.32 0L384 384l-59.58 24.84a8 8 0 0 0 0 14.32L384 448l24.84 59.58a8 8 0 0 0 14.32 0L448 448l59.58-24.84a8 8 0 0 0 0-14.32zM384 255.64a16.06 16.06 0 0 0-8.84-14.33l-112.57-56.39-56.28-112.77c-5.44-10.87-23.19-10.87-28.62 0l-56.28 112.77L8.84 241.31a16 16 0 0 0 0 28.67l112.57 56.39 56.28 112.77a16 16 0 0 0 28.62 0l56.28-112.77L375.16 270a16.07 16.07 0 0 0 8.84-14.36z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M324.42 103.15L384 128l24.84 59.58a8 8 0 0 0 14.32 0L448 128l59.58-24.85a8 8 0 0 0 0-14.31L448 64 423.16 4.42a8 8 0 0 0-14.32 0L384 64l-59.58 24.84a8 8 0 0 0 0 14.31zm183.16 305.69L448 384l-24.84-59.58a8 8 0 0 0-14.32 0L384 384l-59.58 24.84a8 8 0 0 0 0 14.32L384 448l24.84 59.58a8 8 0 0 0 14.32 0L448 448l59.58-24.84a8 8 0 0 0 0-14.32zM384 255.64a16.06 16.06 0 0 0-8.84-14.33l-112.57-56.39-56.28-112.77c-5.44-10.87-23.19-10.87-28.62 0l-56.28 112.77L8.84 241.31a16 16 0 0 0 0 28.67l112.57 56.39 56.28 112.77a16 16 0 0 0 28.62 0l56.28-112.77L375.16 270a16.07 16.07 0 0 0 8.84-14.36z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M324.42 103.15L384 128l24.84 59.58a8 8 0 0 0 14.32 0L448 128l59.58-24.85a8 8 0 0 0 0-14.31L448 64 423.16 4.42a8 8 0 0 0-14.32 0L384 64l-59.58 24.84a8 8 0 0 0 0 14.31zm183.16 305.69L448 384l-24.84-59.58a8 8 0 0 0-14.32 0L384 384l-59.58 24.84a8 8 0 0 0 0 14.32L384 448l24.84 59.58a8 8 0 0 0 14.32 0L448 448l59.58-24.84a8 8 0 0 0 0-14.32zM384 255.64a16.06 16.06 0 0 0-8.84-14.33l-112.57-56.39-56.28-112.77c-5.44-10.87-23.19-10.87-28.62 0l-56.28 112.77L8.84 241.31a16 16 0 0 0 0 28.67l112.57 56.39 56.28 112.77a16 16 0 0 0 28.62 0l56.28-112.77L375.16 270a16.07 16.07 0 0 0 8.84-14.36z"/></svg>
+      </div>
+      <div class="stars">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M324.42 103.15L384 128l24.84 59.58a8 8 0 0 0 14.32 0L448 128l59.58-24.85a8 8 0 0 0 0-14.31L448 64 423.16 4.42a8 8 0 0 0-14.32 0L384 64l-59.58 24.84a8 8 0 0 0 0 14.31zm183.16 305.69L448 384l-24.84-59.58a8 8 0 0 0-14.32 0L384 384l-59.58 24.84a8 8 0 0 0 0 14.32L384 448l24.84 59.58a8 8 0 0 0 14.32 0L448 448l59.58-24.84a8 8 0 0 0 0-14.32zM384 255.64a16.06 16.06 0 0 0-8.84-14.33l-112.57-56.39-56.28-112.77c-5.44-10.87-23.19-10.87-28.62 0l-56.28 112.77L8.84 241.31a16 16 0 0 0 0 28.67l112.57 56.39 56.28 112.77a16 16 0 0 0 28.62 0l56.28-112.77L375.16 270a16.07 16.07 0 0 0 8.84-14.36z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M324.42 103.15L384 128l24.84 59.58a8 8 0 0 0 14.32 0L448 128l59.58-24.85a8 8 0 0 0 0-14.31L448 64 423.16 4.42a8 8 0 0 0-14.32 0L384 64l-59.58 24.84a8 8 0 0 0 0 14.31zm183.16 305.69L448 384l-24.84-59.58a8 8 0 0 0-14.32 0L384 384l-59.58 24.84a8 8 0 0 0 0 14.32L384 448l24.84 59.58a8 8 0 0 0 14.32 0L448 448l59.58-24.84a8 8 0 0 0 0-14.32zM384 255.64a16.06 16.06 0 0 0-8.84-14.33l-112.57-56.39-56.28-112.77c-5.44-10.87-23.19-10.87-28.62 0l-56.28 112.77L8.84 241.31a16 16 0 0 0 0 28.67l112.57 56.39 56.28 112.77a16 16 0 0 0 28.62 0l56.28-112.77L375.16 270a16.07 16.07 0 0 0 8.84-14.36z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M324.42 103.15L384 128l24.84 59.58a8 8 0 0 0 14.32 0L448 128l59.58-24.85a8 8 0 0 0 0-14.31L448 64 423.16 4.42a8 8 0 0 0-14.32 0L384 64l-59.58 24.84a8 8 0 0 0 0 14.31zm183.16 305.69L448 384l-24.84-59.58a8 8 0 0 0-14.32 0L384 384l-59.58 24.84a8 8 0 0 0 0 14.32L384 448l24.84 59.58a8 8 0 0 0 14.32 0L448 448l59.58-24.84a8 8 0 0 0 0-14.32zM384 255.64a16.06 16.06 0 0 0-8.84-14.33l-112.57-56.39-56.28-112.77c-5.44-10.87-23.19-10.87-28.62 0l-56.28 112.77L8.84 241.31a16 16 0 0 0 0 28.67l112.57 56.39 56.28 112.77a16 16 0 0 0 28.62 0l56.28-112.77L375.16 270a16.07 16.07 0 0 0 8.84-14.36z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M324.42 103.15L384 128l24.84 59.58a8 8 0 0 0 14.32 0L448 128l59.58-24.85a8 8 0 0 0 0-14.31L448 64 423.16 4.42a8 8 0 0 0-14.32 0L384 64l-59.58 24.84a8 8 0 0 0 0 14.31zm183.16 305.69L448 384l-24.84-59.58a8 8 0 0 0-14.32 0L384 384l-59.58 24.84a8 8 0 0 0 0 14.32L384 448l24.84 59.58a8 8 0 0 0 14.32 0L448 448l59.58-24.84a8 8 0 0 0 0-14.32zM384 255.64a16.06 16.06 0 0 0-8.84-14.33l-112.57-56.39-56.28-112.77c-5.44-10.87-23.19-10.87-28.62 0l-56.28 112.77L8.84 241.31a16 16 0 0 0 0 28.67l112.57 56.39 56.28 112.77a16 16 0 0 0 28.62 0l56.28-112.77L375.16 270a16.07 16.07 0 0 0 8.84-14.36z"/></svg>
+      </div>
+    </div>
+  </div>
+  <div id="screen">
+    <!-- Header -->
+    <div class="page-header">
+      <h3><span class="header-icon">🔍</span> Detailed Weather Information</h3>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search">
+        <div class="search-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <input class="searchinput" type="text" placeholder="Search by city, state, or country...">
+      </div>
+    </div>
+
+    <!-- Placeholder Message -->
+    <div class="message">
+      <div class="message-content">
+        <i class="fa-solid fa-cloud message-icon"></i>
+        <p>You have the option to search by city, state, or country names.</p>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message">
+      <div class="error-content">
+        <i class="fa-solid fa-exclamation-triangle error-icon"></i>
+        <p id="error-text">One of the specified locations (city, state, or country) was not found. Please try again</p>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loading-indicator">
+      <div class="loading-content">
+        <i class="fa-solid fa-spinner fa-spin loading-icon"></i>
+        <p class="loading-text">Loading weather data...</p>
+      </div>
+    </div>
+
+    <!-- Weather Content -->
+    <div class="return">
+      <div class="box">
+        <!-- Main Weather Card -->
+        <div class="weather-box">
+          <div class="name">
+            <div class="city-name"></div>
+            <div class="weather-temp"></div>
+          </div>
+          <div class="weather-icon">
+            <img class="weather-img" src="" alt="">
+          </div>
+        </div>
+
+        <!-- Details Grid - Grouped Metrics -->
+        <div class="analytics-panel">
+          <!-- Atmospheric Conditions -->
+          <div class="metric-section">
+            <h4 class="section-title">Atmospheric Conditions</h4>
+            <div class="details-grid">
+              <div class="desc-box">
+                <div class="desc-icon"><i class="fa-solid fa-temperature-full"></i></div>
+                <div class="desc-name">Pressure</div>
+                <div class="desc-info pressure"></div>
+              </div>
+              <div class="desc-box">
+                <div class="desc-icon"><i class="fa-solid fa-droplet"></i></div>
+                <div class="desc-name">Humidity</div>
+                <div class="desc-info humidity"></div>
+              </div>
+              <div class="desc-box">
+                <div class="desc-icon"><i class="fa-solid fa-eye"></i></div>
+                <div class="desc-name">Visibility</div>
+                <div class="desc-info visibility"></div>
+              </div>
+              <div class="desc-box">
+                <div class="desc-icon"><i class="fa-solid fa-cloud"></i></div>
+                <div class="desc-name">Cloudiness</div>
+                <div class="desc-info cloudiness"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wind Conditions -->
+          <div class="metric-section">
+            <h4 class="section-title">Wind Conditions</h4>
+            <div class="details-grid">
+              <div class="desc-box">
+                <div class="desc-icon"><i class="fa-solid fa-wind"></i></div>
+                <div class="desc-name">Wind Speed</div>
+                <div class="desc-info wind"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Temperature Details -->
+          <div class="metric-section">
+            <h4 class="section-title">Temperature Details</h4>
+            <div class="details-grid">
+              <div class="desc-box">
+                <div class="desc-icon"><i class="fa-solid fa-thermometer-half"></i></div>
+                <div class="desc-name">Feels Like</div>
+                <div class="desc-info feels-like"></div>
+              </div>
+              <div class="desc-box">
+                <div class="desc-icon"><i class="fa-solid fa-arrow-up"></i></div>
+                <div class="desc-name">Max Temp</div>
+                <div class="desc-info temp-max"></div>
+              </div>
+              <div class="desc-box">
+                <div class="desc-icon"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="desc-name">Min Temp</div>
+                <div class="desc-info temp-min"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sun Cycle -->
+          <div class="metric-section">
+            <h4 class="section-title">Sun Cycle</h4>
+            <div class="details-grid">
+              <div class="desc-box">
+                <div class="desc-icon"><i class="fa-solid fa-sun"></i></div>
+                <div class="desc-name">Sunrise</div>
+                <div class="desc-info sunrise"></div>
+              </div>
+              <div class="desc-box">
+                <div class="desc-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+                <div class="desc-name">Sunset</div>
+                <div class="desc-info sunset"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+      <ul>
+        <li><a href="index.html"><i class="fa-solid fa-location-arrow"></i></a></li>
+        <li><a class="active" href="search-page.html"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+        <li><a href="world-page.html"><i class="fa-solid fa-earth-americas"></i></a></li>
+      </ul>
+    </nav>
+  </div>
+  <!-- JavaScript -->
+  <script src="https://code.jquery.com/jquery-3.6.3.min.js" integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/search.js"></script>
+</body>
+
+</html>
